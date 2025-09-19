@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi To-Do List Menarik</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #6c5ce7; /* Warna ungu */
+            --secondary-color: #a29bfe; /* Warna ungu muda */
+            --text-color: #333;
+            --light-text-color: #666;
+            --bg-color: #f0f2f5; /* Latar belakang abu-abu muda */
+            --card-bg: #ffffff;
+            --border-color: #e0e0e0;
+            --shadow-light: 0 4px 15px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 6px 20px rgba(0, 0, 0, 0.12);
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            color: var(--text-color);
+        }
+        .container {
+            background-color: var(--card-bg);
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-light);
+            width: 100%;
+            max-width: 550px;
+            transition: all 0.3s ease;
+        }
+        .container:hover {
+            box-shadow: var(--shadow-hover);
+        }
+        h1 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+        #todo-form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+        #todo-input {
+            flex-grow: 1;
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 16px;
+            color: var(--text-color);
+            transition: border-color 0.3s ease;
+        }
+        #todo-input::placeholder {
+            color: var(--light-text-color);
+        }
+        #todo-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(108, 92, 231, 0.2);
+        }
+        #add-button {
+            padding: 12px 20px;
+            border: none;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        #add-button:hover {
+            background-color: #5a4bce; /* Sedikit lebih gelap */
+            transform: translateY(-2px);
+        }
+        #add-button:active {
+            transform: translateY(0);
+        }
+        #todo-list {
+            list-style-type: none;
+            padding: 0;
+        }
+        #todo-list li {
+            background-color: #fdfdfd;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            word-break: break-word;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+        #todo-list li:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        #todo-list li span {
+            flex-grow: 1;
+            margin-right: 10px;
+            color: var(--text-color);
+        }
+        #todo-list li.completed {
+            text-decoration: line-through;
+            color: var(--light-text-color);
+            background-color: #f8f9fa;
+            border-color: #d8dbe0;
+        }
+        #todo-list li.completed span {
+            color: var(--light-text-color);
+        }
+        .buttons-group {
+            display: flex;
+            gap: 8px;
+        }
+        .action-button {
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        .action-button:hover {
+            transform: translateY(-1px);
+        }
+        .action-button:active {
+            transform: translateY(0);
+        }
+
+        .toggle-complete-button {
+            background-color: var(--success-color);
+            color: white;
+        }
+        .toggle-complete-button:hover {
+            background-color: #218838;
+        }
+        .toggle-complete-button.incomplete {
+            background-color: var(--secondary-color);
+        }
+        .toggle-complete-button.incomplete:hover {
+            background-color: #8c82ef;
+        }
+
+        .delete-button {
+            background-color: var(--danger-color);
+            color: white;
+        }
+        .delete-button:hover {
+            background-color: #c82333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>To-Do List</h1>
+        <form id="todo-form">
+            <input type="text" id="todo-input" placeholder="Tambahkan tugas baru..." required>
+            <button type="submit" id="add-button">Tambah</button>
+        </form>
+        <ul id="todo-list"></ul>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const todoForm = document.getElementById('todo-form');
+            const todoInput = document.getElementById('todo-input');
+            const todoList = document.getElementById('todo-list');
+
+            todoForm.addEventListener('submit', (event) => {
+                event.preventDefault();
+                addTodoItem(todoInput.value);
+                todoInput.value = '';
+            });
+
+            function addTodoItem(task) {
+                if (task.trim() === '') {
+                    alert('Tugas tidak boleh kosong!'); // Tambah validasi dan feedback
+                    return;
+                }
+
+                const listItem = document.createElement('li');
+                listItem.innerHTML = `
+                    <span>${task}</span>
+                    <div class="buttons-group">
+                        <button class="action-button toggle-complete-button">Selesai</button>
+                        <button class="action-button delete-button">Hapus</button>
+                    </div>
+                `;
+
+                const toggleCompleteButton = listItem.querySelector('.toggle-complete-button');
+                toggleCompleteButton.addEventListener('click', () => {
+                    listItem.classList.toggle('completed');
+                    if (listItem.classList.contains('completed')) {
+                        toggleCompleteButton.textContent = 'Batal';
+                        toggleCompleteButton.classList.remove('success-color');
+                        toggleCompleteButton.classList.add('incomplete'); // Tambah kelas untuk warna tombol "Batal"
+                    } else {
+                        toggleCompleteButton.textContent = 'Selesai';
+                        toggleCompleteButton.classList.remove('incomplete');
+                    }
+                });
+
+                const deleteButton = listItem.querySelector('.delete-button');
+                deleteButton.addEventListener('click', () => {
+                    todoList.removeChild(listItem);
+                });
+
+                todoList.appendChild(listItem);
+            }
+        });
+    </script>
+</body>
+</html>
