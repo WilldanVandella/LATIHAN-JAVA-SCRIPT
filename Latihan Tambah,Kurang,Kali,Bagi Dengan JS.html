@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Sederhana Ceria</title>
+    <style>
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif; /* Font yang lebih ceria */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(to right, #a1c4fd, #c2e9fb); /* Gradasi warna latar belakang */
+            overflow: hidden; /* Pastikan gambar latar belakang tidak menyebabkan scroll */
+            position: relative; /* Untuk positioning gambar dekoratif */
+        }
+        .background-element {
+            position: absolute;
+            opacity: 0.6; /* Membuat gambar sedikit transparan */
+            pointer-events: none; /* Agar tidak mengganggu interaksi */
+        }
+        .child-left {
+            width: 200px;
+            bottom: 0;
+            left: 0;
+        }
+        .child-right {
+            width: 250px;
+            top: 10%;
+            right: 0;
+            transform: rotate(15deg); /* Sedikit rotasi */
+        }
+        .notebook-top {
+            width: 150px;
+            top: 5%;
+            left: 20%;
+            transform: rotate(-10deg);
+        }
+        .pencil-bottom {
+            width: 100px;
+            bottom: 10%;
+            right: 20%;
+            transform: rotate(20deg);
+        }
+
+        .container {
+            text-align: center;
+            padding: 30px 40px;
+            border-radius: 20px; /* Sudut lebih membulat */
+            background-color: rgba(255, 255, 255, 0.9); /* Sedikit transparan */
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2); /* Bayangan lebih dalam */
+            z-index: 10; /* Pastikan di atas gambar latar belakang */
+            animation: bounceIn 1s ease-out; /* Animasi saat muncul */
+            border: 3px solid #66bb6a; /* Border yang lebih cerah */
+        }
+        h1 {
+            color: #4CAF50; /* Warna hijau cerah */
+            font-size: 3em; /* Ukuran teks lebih besar */
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1); /* Bayangan teks */
+        }
+        p {
+            color: #555;
+            font-size: 1.2em;
+            margin-bottom: 25px;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 1.5em; /* Ukuran tombol lebih besar */
+            cursor: pointer;
+            border: none;
+            border-radius: 30px; /* Tombol lebih bulat */
+            background: linear-gradient(to right, #FFD700, #FFA500); /* Gradasi warna tombol */
+            color: #fff;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+            transition: all 0.3s ease; /* Transisi untuk hover */
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        button:hover {
+            transform: translateY(-3px) scale(1.05); /* Sedikit naik dan membesar saat hover */
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(to right, #FFA500, #FFD700); /* Ubah gradasi saat hover */
+        }
+
+        /* Animasi */
+        @keyframes bounceIn {
+            0% { transform: scale(0.1); opacity: 0; }
+            60% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+<img src="Anak 1.jpg" alt="Anak menghitung" class="background-element child-left">
+<img src="Anak 2.jpg" alt="Anak menghitung lain" class="background-element child-right">
+<img src="Anak 3.jpg" alt="Buku catatan matematika" class="background-element notebook-top">
+<img src="Anak 4.jpg" alt="Pensil kartun" class="background-element pencil-bottom">
+
+<div class="container">
+    <h1>Kalkulator Ceria!</h1>
+    <p>Mari kita hitung dengan senang hati!</p>
+    <button onclick="hitung()">Mulai Menghitung</button>
+</div>
+
+<script>
+    function hitung() {
+        const angka1 = parseFloat(prompt("Masukkan angka pertama:"));
+        const operator = prompt("Masukkan operator (+, -, *, /):");
+        const angka2 = parseFloat(prompt("Masukkan angka kedua:"));
+
+        let hasil;
+
+        if (isNaN(angka1) || isNaN(angka2)) {
+            alert("Input tidak valid. Harap masukkan angka.");
+            return;
+        }
+
+        switch (operator) {
+            case '+':
+                hasil = angka1 + angka2;
+                break;
+            case '-':
+                hasil = angka1 - angka2;
+                break;
+            case '*':
+                hasil = angka1 * angka2;
+                break;
+            case '/':
+                if (angka2 === 0) {
+                    alert("Tidak bisa dibagi dengan nol!");
+                    return;
+                }
+                hasil = angka1 / angka2;
+                break;
+            default:
+                alert("Operator tidak valid. Harap gunakan salah satu dari: +, -, *, /.");
+                return;
+        }
+
+        alert(`Hasilnya adalah: ${hasil}`);
+    }
+</script>
+
+</body>
+</html>
